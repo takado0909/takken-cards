@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#4f46e5" />
+<title>宅建業法 暗記カード</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="宅建業法" />
+<style>
+  :root{
+    --bg:#0f1020; --bg2:#171933; --card:#ffffff; --ink:#1b1d33; --muted:#9aa0c0;
+    --accent:#6366f1; --accent2:#7c3aed; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    --chip:#262a4d; --line:#2a2e52;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    background:linear-gradient(180deg,var(--bg),var(--bg2));color:#e8e9f5;
+    display:flex;flex-direction:column;min-height:100dvh;overscroll-behavior:none;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  header{padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  header h1{font-size:17px;margin:0;font-weight:700;letter-spacing:.02em}
+  .iconbtn{background:var(--chip);border:none;color:#cdd0ee;width:38px;height:38px;border-radius:11px;font-size:18px;display:grid;place-items:center}
+  .stats{display:flex;gap:8px;padding:0 16px 8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .stats b{color:#fff}
+  .pill{background:var(--chip);padding:5px 10px;border-radius:999px}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;background:var(--chip);color:#cdd0ee;border:1px solid transparent;padding:7px 12px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+  .chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 16px 4px;min-height:0}
+  .flash{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:26px 22px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45);min-height:46dvh;display:flex;flex-direction:column;justify-content:center;
+    text-align:center;cursor:pointer;user-select:none;transition:transform .08s ease}
+  .flash:active{transform:scale(.992)}
+  .face-label{position:absolute;top:14px;left:16px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));padding:4px 10px;border-radius:999px}
+  .cat-label{position:absolute;top:14px;right:16px;font-size:11px;color:#8a8fb5;font-weight:600}
+  .q{font-size:22px;font-weight:700;line-height:1.5}
+  .a{font-size:18.5px;line-height:1.65;font-weight:500}
+  .tap-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:#a8adc8}
+  .grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+  .grade{border:none;border-radius:15px;padding:15px 6px 12px;color:#fff;font-weight:700;font-size:15px;line-height:1.1;
+    display:flex;flex-direction:column;gap:3px;align-items:center}
+  .grade small{font-weight:600;font-size:10.5px;opacity:.85}
+  .g-again{background:linear-gradient(135deg,#ef4444,#dc2626)}
+  .g-hard{background:linear-gradient(135deg,#f59e0b,#d97706)}
+  .g-good{background:linear-gradient(135deg,#22c55e,#16a34a)}
+  .grades.hidden{visibility:hidden}
+  .reveal-hint{padding:12px 16px calc(14px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:13px}
+  .done{text-align:center;padding:30px 22px}
+  .done .big{font-size:46px;margin-bottom:8px}
+  .done h2{margin:.2em 0;font-size:20px}
+  .done p{color:var(--muted);font-size:14px;line-height:1.7}
+  .done button{margin-top:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;
+    padding:12px 22px;border-radius:14px;font-size:15px;font-weight:700}
+  /* settings sheet */
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
+  .sheet-bg.show{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;background:#15173a;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));z-index:21;transform:translateY(100%);transition:transform .25s ease}
+  .sheet.show{transform:translateY(0)}
+  .sheet h3{margin:2px 0 14px}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .row:last-child{border-bottom:none}
+  .row select,.row input{background:var(--chip);color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+  .danger{color:var(--bad);background:transparent;border:1px solid var(--bad);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600}
+  .muted-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
+  .bar{height:5px;background:var(--line);border-radius:99px;margin:0 16px 4px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+</style>
+</head>
+<body>
+<header>
+  <h1>宅建業法 暗記カード</h1>
+  <button class="iconbtn" id="settingsBtn" aria-label="設定">⚙️</button>
+</header>
+<div class="stats">
+  <span class="pill">今日の残り <b id="stRemain">–</b></span>
+  <span class="pill">復習待ち <b id="stDue">–</b></span>
+  <span class="pill">習得 <b id="stMastered">–</b>/<b id="stTotal">–</b></span>
+</div>
+<div class="bar"><i id="progBar"></i></div>
+<div class="chips" id="chips"></div>
+
+<main id="main"></main>
+
+<div id="controls"></div>
+
+<!-- settings sheet -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <h3>設定</h3>
+  <div class="row">
+    <span>1日の新規カード</span>
+    <select id="newPerDay">
+      <option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>9999</option>
+    </select>
+  </div>
+  <div class="row">
+    <span>出題順をシャッフル</span>
+    <input type="checkbox" id="shuffle" checked style="width:20px;height:20px" />
+  </div>
+  <div class="row">
+    <span>学習の進み具合をリセット</span>
+    <button class="danger" id="resetBtn">リセット</button>
+  </div>
+  <p class="muted-note">
+    間隔反復：◯覚えた で次回が先延ばし（1→3→7→14→30日）、△あいまい は据え置き、✗もう一回 はこのセッション内で再出題。<br>
+    進捗はこの端末のブラウザに保存されます（オフラインでも動作）。
+  </p>
+</div>
+
+<script src="cards.js"></script>
+<script>
+(function(){
+  "use strict";
+  const LS_KEY = "takken_srs_v1";
+  const CFG_KEY = "takken_cfg_v1";
+  const BOX_DAYS = [0, 1, 3, 7, 14, 30]; // box index -> interval days
+  const MASTERED_BOX = 4;
+
+  // ---- date helpers (local day) ----
+  const dayMs = 86400000;
+  function todayNum(){ const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset()*60000)/dayMs); }
+  const TODAY = todayNum();
+
+  // ---- id for each card (stable, based on content) ----
+  function cid(c){ let h=0; const s=c.q+"|"+c.a; for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;} return "c"+(h>>>0); }
+  CARDS.forEach(c=>c.id=cid(c));
+
+  // ---- state ----
+  let state = load(LS_KEY, {}); // id -> {box, due, newOn}
+  let cfg = load(CFG_KEY, {newPerDay:15, shuffle:true, cat:"すべて"});
+  function load(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v||d; }catch(e){ return d; } }
+  function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  function saveCfg(){ localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
+
+  const cats = ["すべて", ...Array.from(new Set(CARDS.map(c=>c.cat)))];
+
+  let session = [];   // array of card ids to do today
+  let cur = null;     // current card
+  let flipped = false;
+
+  // ---- UI refs ----
+  const main = document.getElementById("main");
+  const controls = document.getElementById("controls");
+  const chipsEl = document.getElementById("chips");
+
+  function inCat(c){ return cfg.cat==="すべて" || c.cat===cfg.cat; }
+
+  function newIntroducedToday(){
+    let n=0; for(const id in state){ if(state[id].newOn===TODAY) n++; } return n;
+  }
+
+  function buildSession(){
+    const pool = CARDS.filter(inCat);
+    const due = [];     // already-seen, due today or earlier
+    const fresh = [];   // never seen
+    for(const c of pool){
+      const s = state[c.id];
+      if(!s) fresh.push(c);
+      else if(s.due <= TODAY) due.push(c);
+    }
+    if(cfg.shuffle){ shuffle(due); shuffle(fresh); }
+    const allowNew = Math.max(0, cfg.newPerDay - newIntroducedToday());
+    const pick = due.concat(fresh.slice(0, allowNew));
+    if(cfg.shuffle) shuffle(pick);
+    session = pick.map(c=>c.id);
+  }
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
+
+  function next(){
+    flipped=false;
+    if(session.length===0){ cur=null; render(); return; }
+    cur = CARDS.find(c=>c.id===session[0]);
+    render();
+  }
+
+  function grade(kind){
+    if(!cur) return;
+    const id = cur.id;
+    let s = state[id] || {box:0, due:TODAY, newOn:TODAY};
+    if(!state[id]) s.newOn = TODAY; // mark as introduced today
+    if(kind==="again"){
+      s.box = 0; s.due = TODAY;
+      // re-show later this session
+      session.shift();
+      const pos = Math.min(session.length, 4);
+      session.splice(pos, 0, id);
+    } else {
+      if(kind==="good") s.box = Math.min(BOX_DAYS.length-1, (s.box||0)+1);
+      else /*hard*/      s.box = Math.max(1, (s.box||0)); // 据え置き（未習得なら最低box1へ）
+      s.due = TODAY + BOX_DAYS[s.box];
+      session.shift();
+    }
+    state[id] = s;
+    save();
+    updateStats();
+    next();
+  }
+
+  // ---- rendering ----
+  function render(){
+    if(!cur){
+      const remaining = session.length;
+      main.innerHTML = `<div class="flash" style="cursor:default"><div class="done">
+        <div class="big">🎉</div>
+        <h2>今日のぶんは完了！</h2>
+        <p>このカテゴリの復習待ちはありません。<br>明日また続きが出題されます。</p>
+        <button id="moreBtn">新規をもっと出す</button>
+      </div></div>`;
+      controls.innerHTML = "";
+      const mb = document.getElementById("moreBtn");
+      mb.onclick = ()=>{ cfg.newPerDay = Math.min(9999, (cfg.newPerDay||15)+10); saveCfg(); buildSession(); updateStats(); next(); };
+      return;
+    }
+    main.innerHTML = `<div class="flash" id="flash">
+      <span class="face-label">${flipped?"答え":"問題"}</span>
+      <span class="cat-label">${cur.cat}</span>
+      <div class="${flipped?'a':'q'}">${esc(flipped?cur.a:cur.q)}</div>
+      <div class="tap-hint">${flipped?"もう一度タップで問題に戻る":"タップで答えを表示"}</div>
+    </div>`;
+    document.getElementById("flash").onclick = ()=>{ flipped=!flipped; render(); };
+
+    if(flipped){
+      controls.innerHTML = `<div class="grades" id="grades">
+        <button class="grade g-again">✗ もう一回<small>すぐ再出題</small></button>
+        <button class="grade g-hard">△ あいまい<small>据え置き</small></button>
+        <button class="grade g-good">◯ 覚えた<small>次回先送り</small></button>
+      </div>`;
+      const [a,h,g] = controls.querySelectorAll(".grade");
+      a.onclick=()=>grade("again"); h.onclick=()=>grade("hard"); g.onclick=()=>grade("good");
+    } else {
+      controls.innerHTML = `<div class="reveal-hint">カードをタップして答えを確認 → 自己採点</div>`;
+    }
+  }
+  function esc(s){ return s.replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m])); }
+
+  function updateStats(){
+    const pool = CARDS.filter(inCat);
+    let due=0, mastered=0;
+    for(const c of pool){
+      const s=state[c.id];
+      if(s && s.due<=TODAY) due++;
+      if(s && s.box>=MASTERED_BOX) mastered++;
+    }
+    document.getElementById("stRemain").textContent = session.length;
+    document.getElementById("stDue").textContent = due;
+    document.getElementById("stMastered").textContent = mastered;
+    document.getElementById("stTotal").textContent = pool.length;
+    document.getElementById("progBar").style.width = (pool.length? Math.round(mastered/pool.length*100):0)+"%";
+  }
+
+  function renderChips(){
+    chipsEl.innerHTML = cats.map(c=>`<button class="chip ${c===cfg.cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    chipsEl.querySelectorAll(".chip").forEach(el=>{
+      el.onclick=()=>{ cfg.cat=el.dataset.c; saveCfg(); renderChips(); buildSession(); updateStats(); next(); };
+    });
+  }
+
+  // ---- settings sheet ----
+  const sheet=document.getElementById("sheet"), sheetBg=document.getElementById("sheetBg");
+  function openSheet(){ document.getElementById("newPerDay").value=String(cfg.newPerDay); document.getElementById("shuffle").checked=!!cfg.shuffle; sheetBg.classList.add("show"); sheet.classList.add("show"); }
+  function closeSheet(){ sheetBg.classList.remove("show"); sheet.classList.remove("show"); }
+  document.getElementById("settingsBtn").onclick=openSheet;
+  sheetBg.onclick=closeSheet;
+  document.getElementById("newPerDay").onchange=e=>{ cfg.newPerDay=parseInt(e.target.value,10)||15; saveCfg(); buildSession(); updateStats(); if(!cur) next(); };
+  document.getElementById("shuffle").onchange=e=>{ cfg.shuffle=e.target.checked; saveCfg(); buildSession(); updateStats(); };
+  document.getElementById("resetBtn").onclick=()=>{
+    if(confirm("学習の進み具合をすべてリセットします。よろしいですか？")){
+      state={}; save(); closeSheet(); buildSession(); updateStats(); next();
+    }
+  };
+
+  // ---- boot ----
+  if(!cats.includes(cfg.cat)) cfg.cat="すべて";
+  renderChips();
+  buildSession();
+  updateStats();
+  next();
+
+  // service worker
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+})();
+</script>
+</body>
+</html>
